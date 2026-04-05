@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Underworld Duo • Raccoon & Hades</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-screen" class="screen">
+        <div class="login-container">
+            <div class="title">
+                <h1>UNDERWORLD DUO</h1>
+                <p class="tagline">Private chat + co-op games for you & your friend</p>
+            </div>
+            <div class="role-picker">
+                <h2>Choose your role</h2>
+                <div onclick="chooseRole('raccoon')" class="role-card raccoon-card">
+                    <div class="avatar-large">🦝</div>
+                    <h3>RACCOON</h3>
+                    <p>Chibi raccoon in Elmo onesie</p>
+                    <small>You</small>
+                </div>
+                <div onclick="chooseRole('hades')" class="role-card hades-card">
+                    <div class="avatar-large">💀</div>
+                    <h3>HADES</h3>
+                    <p>Chibi Lord of the Underworld</p>
+                    <small>Your friend</small>
+                </div>
+            </div>
+            <div class="footer-note">Only two players allowed. Pick different roles!</div>
+        </div>
+    </div>
+
+    <div id="main-screen" class="screen hidden">
+        <header>
+            <div class="header-left">
+                <div class="connected-status">
+                    <span class="dot"></span> CONNECTED • <span id="friend-name" class="friend-name"></span>
+                </div>
+                <div class="avatars-header">
+                    <div class="avatar-header raccoon-header">🦝</div>
+                    <div class="avatar-header hades-header">💀</div>
+                </div>
+            </div>
+            <div class="header-right">
+                <button onclick="toggleVoice()" id="voice-btn" class="voice-btn">🎤 <span id="voice-status">OFF</span></button>
+                <button onclick="showSettings()" class="settings-btn">⚙️</button>
+                <button onclick="logout()" class="logout-btn">EXIT</button>
+            </div>
+        </header>
+
+        <div class="chat-container">
+            <div id="messages" class="messages"></div>
+            <div class="chat-input">
+                <input type="text" id="message-input" placeholder="Type a message to your friend..." maxlength="300">
+                <button onclick="sendMessage()">SEND</button>
+            </div>
+        </div>
+
+        <div class="game-launcher">
+            <button onclick="launchGame(1)" class="game-btn rhythm-btn"><span class="game-icon">🥁</span><div><strong>RHYTHM SYNC</strong><small>Press together when the cue flashes</small></div></button>
+            <button onclick="launchGame(2)" class="game-btn puzzle-btn"><span class="game-icon">🗝️</span><div><strong>ESCAPE ROOM</strong><small>Co-op puzzle • different tools • communicate!</small></div></button>
+        </div>
+    </div>
+
+    <audio id="remote-audio" autoplay></audio>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+/* public/style.css */
+:root {
+    --bg-primary: linear-gradient(180deg, #1a0033 0%, #330022 100%);
+    --bubble-mine: #00ffaa;
+    --text-color: #eeffcc;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-color);
+    font-family: system-ui, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255,80,0,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(100,0,255,0.15) 0%, transparent 50%);
+    pointer-events: none;
+    animation: underworld-flicker 8s infinite alternate;
+}
+
+@keyframes underworld-flicker {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+/* SCREENS */
+.screen {
+    width: 100%;
+    max-width: 1100px;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.hidden { display: none !important; }
+
+/* Login Screen */
+.login-container {
+    text-align: center;
+    background: rgba(20,0,40,0.9);
+    padding: 40px 60px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px #ff00aa;
+    border: 3px solid #ff00aa;
+}
+
+.title h1 {
+    font-size: 3.5rem;
+    background: linear-gradient(90deg, #ff00aa, #00ffcc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.role-picker {
+    display: flex;
+    gap: 40px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.role-card {
+    width: 220px;
+    padding: 30px 20px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.1);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 4px solid transparent;
+}
+
+.role-card:hover {
+    transform: scale(1.08);
+    border-color: #ff00aa;
+}
+
+.avatar-large {
+    font-size: 6rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.raccoon-card { border-color: #00ffaa; }
+.hades-card { border-color: #ff4400; }
+
+/* Main App */
+header {
+    width: 100%;
+    max-width: 1100px;
+    background: rgba(10,0,30,0.95);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #ff00aa;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.connected-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: #00ff88;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.avatars-header {
+    display: flex;
+    gap: 15px;
+    font-size: 2.2rem;
+}
+
+.chat-container {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(0,0,0,0.4);
+    margin: 20px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(255,0,170,0.3);
+}
+
+.messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.message {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 70%;
+}
+
+.message.raccoon { align-self: flex-start; }
+.message.hades { align-self: flex-end; flex-direction: row-reverse; }
+
+.message .avatar {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+}
+
+.bubble {
+    background: #222;
+    padding: 14px 20px;
+    border-radius: 20px;
+    position: relative;
+    max-width: 100%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.message.raccoon .bubble {
+    background: #113311;
+    border-bottom-left-radius: 4px;
+}
+
+.message.hades .bubble {
+    background: #331111;
+    border-bottom-right-radius: 4px;
+}
+
+.message.mine .bubble {
+    background: var(--bubble-mine);
+    color: #111;
+}
+
+.chat-input {
+    padding: 15px;
+    background: rgba(10,0,30,0.9);
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    background: #111;
+    border: 2px solid #ff00aa;
+    color: white;
+    padding: 15px;
+    border-radius: 9999px;
+    font-size: 1.1rem;
+}
+
+.chat-input button {
+    background: #ff00aa;
+    color: white;
+    border: none;
+    padding: 0 30px;
+    border-radius: 9999px;
+    font-weight: bold;
+}
+
+/* Game Launcher */
+.game-launcher {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+    padding: 0 20px 30px;
+    flex-wrap: wrap;
+}
+
+.game-btn {
+    flex: 1;
+    min-width: 280px;
+    padding: 25px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255,255,255,0.08);
+    border: 3px solid #00ffcc;
+    color: white;
+    font-size: 1.3rem;
+    transition: all 0.2s;
+}
+
+.game-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 30px rgba(0,255,200,0.4);
+}
+
+.rhythm-btn { border-color: #ff8800; }
+.puzzle-btn { border-color: #aa00ff; }
+
+/* Modals */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,0,30,0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #111133;
+    width: 92%;
+    max-width: 720px;
+    border-radius: 24px;
+    padding: 30px;
+    border: 5px solid #ff00aa;
+    box-shadow: 0 0 60px #ff00aa;
+    text-align: center;
+}
+
+.cue-container {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px 0;
+    background: rgba(255,255,255,0.1);
+    border-radius: 30px;
+}
+
+.cue {
+    font-size: 4.5rem;
+    animation: beat 0.8s infinite alternate;
+    text-shadow: 0 0 30px #ff4400;
+}
+
+@keyframes beat {
+    from { transform: scale(0.9); }
+    to { transform: scale(1.2); }
+}
+
+.tap-btn {
+    background: #ff00aa;
+    color: white;
+    font-size: 2rem;
+    padding: 20px 60px;
+    border-radius: 50px;
+    margin: 20px;
+    box-shadow: 0 0 30px #ff00aa;
+}
+
+.role-tools { margin: 20px 0; }
+.symbol-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+.symbol-btn {
+    font-size: 2rem;
+    padding: 20px;
+    background: #220033;
+    border: 3px solid #aa00ff;
+    border-radius: 16px;
+}
+
+.setting-group {
+    margin: 15px 0;
+    text-align: left;
+}
+
+.setting-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.setting-group select,
+.setting-group input {
+    width: 100%;
+    padding: 12px;
+    background: #220033;
+    color: #eeffcc;
+    border: 2px solid #ff00aa;
+    border-radius: 12px;
+}
+
+.setting-buttons button {
+    margin: 10px 5px;
+    padding: 12px 24px;
+    background: #ff00aa;
+    color: white;
+    border: none;
+    border-radius: 12px;
+}
+
+.small-note {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-top: 20px;
+}
+
+.status-text {
+    margin: 15px 0;
+    font-size: 1.2rem;
+    min-height: 28px;
+}
